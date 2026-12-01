@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Krishnapriya M Kumar K P — Computer Science postgraduate specializing in Explainable AI, Deep Learning, and Full Stack Development.">
+<meta name="description" content="Krishnapriya M Kumar K P — M.Tech Computer Science graduate and Full Stack Developer building web, mobile, and AI-powered applications.">
 <title>Krishnapriya M Kumar K P — Portfolio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0c10'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%236fae96' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
@@ -610,6 +610,35 @@ footer p{
 .hidden{ opacity:0; transform:translateY(30px); transition:all .7s ease; }
 .show{ opacity:1; transform:translateY(0); }
 
+/* Motion polish */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:radial-gradient(rgba(117,179,154,.13) 1px,transparent 1px);
+  background-size:34px 34px; opacity:.22;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+.hero::before{
+  content:""; position:absolute; width:480px; height:480px; right:2%; top:18%;
+  border-radius:50%; background:radial-gradient(circle,rgba(117,179,154,.15),rgba(117,179,154,.035) 48%,transparent 70%);
+  filter:blur(8px); animation:floatGlow 8s ease-in-out infinite alternate; pointer-events:none;
+}
+.hero-inner{ animation:heroEnter .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes heroEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatGlow{from{transform:translate3d(0,-12px,0) scale(.96)}to{transform:translate3d(-24px,18px,0) scale(1.06)}}
+.project{position:relative;overflow:hidden;}
+.project::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.project:hover::after{transform:scaleX(1)}
+.project:hover{transform:translateY(-5px);}
+.project-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;}
+.project-links a{font:500 .72rem 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(117,179,154,.35);padding-bottom:3px;}
+.project-links a:hover{color:var(--text);border-color:var(--text);}
+.project-note{font: .7rem 'IBM Plex Mono',monospace;color:var(--muted);}
+.project-type{display:inline-block;font: .65rem 'IBM Plex Mono',monospace;color:var(--muted);border:1px solid var(--border);padding:4px 8px;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase;}
+#scrollProgress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:2000;box-shadow:0 0 12px var(--accent);}
+.hidden{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);}
+.show{opacity:1;transform:translateY(0);}
+.project.hidden{transition-delay:var(--delay,0ms);}
+
 /* Responsive */
 
 @media(max-width:860px){
@@ -630,6 +659,7 @@ footer p{
 </head>
 
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 
 <nav>
 <div class="container nav-container">
@@ -640,6 +670,7 @@ footer p{
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
@@ -652,6 +683,7 @@ footer p{
   <a href="#skills">Skills</a>
   <a href="#projects">Projects</a>
   <a href="#experience">Experience</a>
+  <a href="#certifications">Certifications</a>
   <a href="#contact">Contact</a>
 </div>
 </nav>
@@ -661,12 +693,12 @@ footer p{
   <div class="hero-inner">
     <span class="eyebrow">Full Stack Developer</span>
     <h1>Krishnapriya<br><em>M Kumar K P</em></h1>
-    <p class="role-line">Focused on <span>Full Stack Development</span>, <span>Frontend Engineering</span> &amp; <span>AI/ML</span></p>
-    <p>I build clean, user-focused web and mobile applications end to end — from React and React Native frontends to Node.js backends — with a strong AI/ML foundation I bring in when a product calls for it.</p>
-    <div class="buttons">
-      <a href="KrishnapriyaMKumarKP.pdf" class="btn primary" download>Download Résumé</a>
-      <a href="https://github.com/krishna-priyakm" target="_blank" class="btn secondary">GitHub</a>
-      <a href="https://www.linkedin.com/in/krishnapriya-m-kumar-k-p-a581063a7/" target="_blank" class="btn secondary">LinkedIn</a>
+    <p class="role-line">Building with <span>React &amp; Next.js</span>, <span>Node.js</span> &amp; <span>Python</span></p>
+    <p>I’m an M.Tech Computer Science graduate and Full Stack Developer with hands-on experience building web and mobile applications using React.js, Next.js, Node.js, and Express.js. I have experience developing REST APIs, implementing JWT authentication, working with PostgreSQL and MongoDB, and writing automated tests. I also have a background in machine learning and explainable AI.</p>
+      <div class="buttons">
+      <a href="resume.pdf" class="btn primary" download>Download Résumé</a>
+      <a href="https://github.com/krishna-priyakm" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub</a>
+      <a href="https://www.linkedin.com/in/krishnapriyamkumarkp/" target="_blank" rel="noopener noreferrer" class="btn secondary">LinkedIn</a>
     </div>
   </div>
 
@@ -688,7 +720,7 @@ footer p{
   <div class="container">
     <div class="stat-row">
       <div class="stat-item"><div class="num">8.33</div><div class="label">M.Tech CGPA</div></div>
-      <div class="stat-item"><div class="num">4+</div><div class="label">Projects Built</div></div>
+      <div class="stat-item"><div class="num">7</div><div class="label">Featured Projects</div></div>
       <div class="stat-item"><div class="num">2025</div><div class="label">Industry Internship</div></div>
       <div class="stat-item"><div class="num">5+</div><div class="label">Web Technologies</div></div>
     </div>
@@ -703,21 +735,30 @@ footer p{
   </div>
   <div class="about-grid">
     <div class="about-text">
-      <p>I hold an M.Tech in Computer Science and Engineering from the College of Engineering Trivandrum (CET), Kerala, following a B.Tech from Government Engineering College, Wayanad.</p>
-      <p>I'm primarily a full-stack and frontend developer — I like taking a product from a React or React Native interface all the way down to its Node.js backend. Alongside that, I bring a solid AI/ML background to the table, which comes in handy on projects that need it.</p>
+      <p>I completed my M.Tech in Computer Science and Engineering from the College of Engineering Trivandrum (CET), Kerala, following a B.Tech from Government Engineering College, Wayanad.</p>
+      <p>I'm primarily a Full Stack Developer with an interest in building complete web applications — from responsive user interfaces using React, Next.js and React Native to backend services using Node.js and Express.js. I also have hands-on experience with database design, REST API development, authentication, and automated testing. Alongside software development, I have an academic background in machine learning and explainable AI.</p>
     </div>
     <div class="focus-list">
       <div class="focus-item">
         <h4>Full Stack Development</h4>
-        <p>React, React Native, and Node.js applications end to end</p>
+        <p>Building end-to-end web applications using React, Next.js, TypeScript, Node.js and Express.js, with REST APIs and JWT-based authentication.</p>
       </div>
       <div class="focus-item">
         <h4>Frontend Engineering</h4>
-        <p>Building clean, responsive, user-focused interfaces</p>
+        <p>Creating responsive, user-focused interfaces using React, React Native, HTML, CSS and Tailwind CSS.</p>
+      </div>
+      <div class="focus-item">
+        <h4>Backend & Database Development</h4>
+        <p>Developing REST APIs, implementing authentication and authorization, and working with PostgreSQL, MongoDB and Prisma ORM.</p>
+      </div>
+      <div class="focus-item">
+        <h4>Testing & DevOps</h4>
+        <p>Writing automated tests using Jest, Supertest and React Testing Library, with experience in Docker, Docker Compose and GitHub Actions.</p>
+
       </div>
       <div class="focus-item">
         <h4>AI / Machine Learning</h4>
-        <p>Deep learning and explainable AI (SHAP, LIME) when a product calls for it</p>
+        <p>Working with ensemble deep learning models and explainable AI techniques such as SHAP and LIME.</p>
       </div>
     </div>
   </div>
@@ -756,36 +797,27 @@ footer p{
     <h2>Tools I <em>reach for</em></h2>
   </div>
   <div class="skills-groups">
-    <div class="skill-group">
-      <span class="label">Web Development</span>
-      <div class="skill-tags">
-        <span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">React</span><span class="skill-tag">React Native</span><span class="skill-tag">Node.js</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="label">Languages</span>
-      <div class="skill-tags">
-        <span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span><span class="skill-tag">C</span><span class="skill-tag">C++</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="label">Cloud &amp; Tools</span>
-      <div class="skill-tags">
-        <span class="skill-tag">AWS</span><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="label">Core Concepts</span>
-      <div class="skill-tags">
-        <span class="skill-tag">Data Structures &amp; Algorithms</span><span class="skill-tag">OOP</span><span class="skill-tag">DBMS</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="label">Machine Learning / AI</span>
-      <div class="skill-tags">
-        <span class="skill-tag">Deep Learning</span><span class="skill-tag">Explainable AI (SHAP, LIME)</span><span class="skill-tag">NLP</span>
-      </div>
-    </div>
+    <div class="skill-group"><span class="label">Frontend</span><div class="skill-tags">
+      <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">React.js</span><span class="skill-tag">Next.js</span><span class="skill-tag">React Native</span><span class="skill-tag">Tailwind CSS</span>
+    </div></div>
+    <div class="skill-group"><span class="label">Backend &amp; APIs</span><div class="skill-tags">
+      <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">REST APIs</span><span class="skill-tag">JWT</span>
+    </div></div>
+    <div class="skill-group"><span class="label">Databases &amp; ORM</span><div class="skill-tags">
+      <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">SQL</span><span class="skill-tag">Prisma</span>
+    </div></div>
+    <div class="skill-group"><span class="label">Testing &amp; DevOps</span><div class="skill-tags">
+      <span class="skill-tag">Jest</span><span class="skill-tag">Supertest</span><span class="skill-tag">React Testing Library</span><span class="skill-tag">Docker</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Git</span><span class="skill-tag">Postman</span>
+    </div></div>
+    <div class="skill-group"><span class="label">Programming</span><div class="skill-tags">
+      <span class="skill-tag">Python</span><span class="skill-tag">C</span><span class="skill-tag">C++</span>
+    </div></div>
+    <div class="skill-group"><span class="label">AI / Machine Learning</span><div class="skill-tags">
+      <span class="skill-tag">Machine Learning</span><span class="skill-tag">Deep Learning</span><span class="skill-tag">SHAP</span><span class="skill-tag">LIME</span><span class="skill-tag">NLP</span>
+    </div></div>
+    <div class="skill-group"><span class="label">Core Computer Science</span><div class="skill-tags">
+      <span class="skill-tag">Data Structures &amp; Algorithms</span><span class="skill-tag">OOP</span><span class="skill-tag">DBMS</span>
+    </div></div>
   </div>
 </div>
 </section>
@@ -797,26 +829,47 @@ footer p{
     <h2>Featured <em>projects</em></h2>
   </div>
   <div class="projects-grid">
-    <div class="project">
-      <span class="tech">React Native · Node.js</span>
-      <h3>Service-Based Mobile Application</h3>
-      <p>A cross-platform mobile app for browsing, requesting, and managing bookings for household and professional services.</p>
-    </div>
-    <div class="project">
-      <span class="tech">MongoDB · React · Node.js</span>
-      <h3>Research Paper Repository Website</h3>
-      <p>A full-stack web platform for uploading, organizing, and searching academic research papers, with RESTful backend services for data storage and retrieval.</p>
-    </div>
-    <div class="project">
-      <span class="tech">Python · Deep Learning · SHAP · LIME</span>
-      <h3>XAI-Enabled Postpartum Depression Predictor</h3>
-      <p>An ensemble deep learning model that predicts postpartum depression risk from patient data, with SHAP and LIME visualizations that make each prediction interpretable to clinicians.</p>
-    </div>
-    <div class="project">
-      <span class="tech">NLP · Python · Text-to-Speech</span>
-      <h3>Sign Language Sentence Formation System</h3>
-      <p>An assistive communication app that converts selected sign-language words into complete spoken sentences, improving accessibility for users with speech or hearing impairments.</p>
-    </div>
+    <article class="project hidden" style="--delay:0ms">
+      <span class="project-type">Featured · Full Stack</span><span class="tech">Next.js · TypeScript · Express · PostgreSQL · Prisma · Docker</span>
+      <h3>Job Application Tracker</h3>
+      <p>A full-stack Kanban app for organizing job applications with drag-and-drop tracking, search, application statistics and per-user access control. Includes JWT authentication, automated tests and a GitHub Actions workflow.</p>
+      <div class="project-links"><a href="https://job-tracker-psi-rust-53.vercel.app/login" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/krishna-priyakm/job-tracker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </article>
+    <article class="project hidden" style="--delay:100ms">
+      <span class="project-type">Featured · Frontend</span><span class="tech">Next.js · TypeScript · React · Redux Toolkit</span>
+      <h3>Personalized Content Dashboard</h3>
+      <p>A personalized content dashboard with API-driven search, debounced queries, favorites, user preferences and dark mode.</p>
+      <div class="project-links"><a href="https://personalized-content-dashboard-fzf7.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/krishna-priyakm/personalized-content-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </article>
+    <article class="project hidden" style="--delay:200ms">
+      <span class="project-type">Featured · Graph Database</span><span class="tech">React · Node.js · Express · CognoDB</span>
+      <h3>CareerGraph</h3>
+      <p>A graph-based career matching application that connects candidates, skills, jobs and companies to explore skill matches and identify missing skills for a role.</p>
+      <div class="project-links"><a href="https://careergraph-jrmw.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/krishna-priyakm/careergraph" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </article>
+    <article class="project hidden" style="--delay:300ms">
+      <span class="project-type">Full Stack · Academic</span><span class="tech">React · Node.js · Express · MongoDB · Multer</span>
+      <h3>Research Paper Repository</h3>
+      <p>A MERN application for uploading, organizing and searching academic papers, with JWT authentication, role-based access for Students, Professors and Admin, and Jaccard similarity-based functionality.</p>
+      <div class="project-links"><span class="project-note"></span></div>
+    </article>
+    <article class="project hidden" style="--delay:400ms">
+      <span class="project-type">AI / Machine Learning · M.Tech</span><span class="tech">Python · MLP · LSTM · SHAP · LIME · Streamlit</span>
+      <h3>Explainable Postpartum Depression Prediction</h3>
+      <p>An ensemble deep learning model combining MLP and LSTM, achieving 97.5% accuracy on the selected test dataset. SHAP and LIME explanations are integrated into a Streamlit application with patient and clinician roles.</p>
+      <div class="project-links"><span class="project-note">Research presented at ICDTSES 2026</span></div>
+    </article>
+    <article class="project hidden" style="--delay:500ms">
+      <span class="project-type">Mobile · Internship</span><span class="tech">React Native · Node.js · REST APIs · MongoDB</span>
+      <h3>Service Booking Mobile Application</h3>
+      <p>A cross-platform service-booking app supporting repair, plumbing and consultation requests, with booking details and status tracking.</p>
+      <div class="project-links"><span class="project-note">Built during TechSail internship</span></div>
+    </article>
+    <article class="project hidden" style="--delay:600ms">
+      <span class="project-type">Accessibility · B.Tech</span><span class="tech">NLP · Python · Text-to-Speech</span>
+      <h3>Sign Language Sentence Formation</h3>
+      <p>An assistive communication project that turns selected sign-language words into sentences and provides audio output through text-to-speech.</p>
+    </article>
   </div>
 </div>
 </section>
@@ -829,7 +882,7 @@ footer p{
   </div>
   <div class="timeline">
     <div class="timeline-item">
-      <div class="timeline-date">2025 · 2 months</div>
+      <div class="timeline-date">May – June 2025</div>
       <div class="timeline-content">
         <h3>Software Development Intern</h3>
         <div class="org">TechSail Engineering &amp; Compliance Pvt. Ltd., Kerala</div>
@@ -851,6 +904,10 @@ footer p{
       <div class="cert-item">
         <span class="name">NPTEL — Privacy and Security in Online Social Media, IIIT Hyderabad</span>
         <span class="meta">Jan – Apr 2025</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Simplilearn SkillUp– Full Stack Developer Course</span>
+        <span class="meta">Oct 2026</span>
       </div>
       <div class="cert-item">
         <span class="name">AWS Training &amp; Certification — Data Engineering on AWS Foundations</span>
@@ -885,8 +942,8 @@ footer p{
       <a href="mailto:krishnapriyamkkp@gmail.com">krishnapriyamkkp@gmail.com</a>
       <a href="tel:+917306453869">+91 73064 53869</a>
       <span>Kerala, India</span>
-      <a href="https://github.com/krishna-priyakm" target="_blank">github.com/krishna-priyakm</a>
-      <a href="https://www.linkedin.com/in/krishnapriya-m-kumar-k-p-a581063a7/" target="_blank">linkedin.com/in/krishnapriya-m-kumar-k-p</a>
+      <a href="https://github.com/krishna-priyakm" target="_blank" rel="noopener noreferrer">github.com/krishna-priyakm</a>
+      <a href="https://www.linkedin.com/in/krishnapriyamkumarkp/" target="_blank" rel="noopener noreferrer">linkedin.com/in/krishnapriya-m-kumar-k-p</a>
     </div>
   </div>
 </div>
@@ -916,10 +973,20 @@ mobileMenu.querySelectorAll('a').forEach(link => {
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('show');
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+
+// Reading progress indicator
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + '%';
+}, { passive: true });
 
 // Active nav link on scroll
 const sections = document.querySelectorAll('section[id]');
